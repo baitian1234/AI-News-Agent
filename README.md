@@ -61,8 +61,8 @@ graph TD
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/yourusername/ai-news-agent.git
-cd ai-news-agent
+git clone https://github.com/baitian1234/AI-News-Agent.git
+cd AI-News-Agent
 ```
 
 2. **安装依赖**
