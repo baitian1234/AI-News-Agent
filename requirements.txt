@@ -1,0 +1,45 @@
+# AI News Agent 依赖包
+
+# 基础依赖
+python-dotenv==1.0.0
+PyYAML==6.0.1
+
+# 异步和HTTP请求
+aiohttp==3.9.1
+async-timeout==4.0.3
+
+# 数据抓取
+feedparser==6.0.10
+beautifulsoup4==4.12.2
+html2text==2020.1.16
+trafilatura==1.6.4
+
+# 文本处理和向量化
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+numpy==1.24.3
+
+# LLM API
+openai==1.6.1
+
+# 报告生成
+jinja2==3.1.2
+
+# 定时任务
+apscheduler==3.10.4
+schedule==1.2.0
+
+# 数据处理
+pandas==2.1.4
+
+# 日志和监控
+colorlog==6.8.0
+
+# 其他工具
+python-dateutil==2.8.2
+pytz==2023.3
+tqdm==4.66.1
+
+# 可选依赖（用于更好的性能）
+# torch>=2.0.0  # 如果你使用GPU
+# transformers>=4.35.0  # 如果需要更多模型支持

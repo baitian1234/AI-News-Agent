@@ -1,0 +1,127 @@
+# AI News Agent 配置模板文件
+# 复制此文件为 apis.yaml 并填入你的配置
+
+# 代理配置（用于访问国外网站）
+proxy:
+  enabled: true
+  http_proxy: "http://127.0.0.1:7890"  # 请根据你的代理端口修改
+  https_proxy: "http://127.0.0.1:7890"  # 请根据你的代理端口修改
+
+# Moonshot API 配置
+moonshot:
+  api_key: "YOUR_MOONSHOT_API_KEY"  # 请填入你的Moonshot API密钥
+  model: "kimi-k2-0905-preview"
+  base_url: "https://api.moonshot.cn/v1"
+
+# 其他API配置（可选）
+openai:
+  api_key: ""  # 如需使用OpenAI，请填入API密钥
+  model: "gpt-4o-mini"
+  base_url: "https://api.openai.com/v1"
+
+# 数据源配置
+data_sources:
+  reddit:
+    enabled: true
+    subreddits:
+      - "MachineLearning"
+      - "artificial"
+      - "MachineIntelligence"
+      - "deeplearning"
+      - "singularity"
+    limit_per_subreddit: 20
+
+  hackernews:
+    enabled: true
+    limit: 50
+
+  twitter:
+    enabled: false  # 暂时禁用，API限制问题
+    # Twitter API v2 配置 - 请填入你的API密钥
+    api_key: ""  # Twitter API Key
+    api_secret: ""  # Twitter API Secret
+    access_token: ""  # Twitter Access Token
+    access_token_secret: ""  # Twitter Access Token Secret
+    bearer_token: ""  # Twitter Bearer Token (推荐使用)
+
+    # 要监控的AI相关账号
+    accounts:
+      - "OpenAI"
+      - "Anthropic"
+      - "GoogleAI"
+      - "DeepMind"
+    limit: 30
+    search_keywords:
+      - "artificial intelligence"
+      - "machine learning"
+      - "Claude"
+      - "GPT"
+
+  official_sites:
+    enabled: true
+    sites:
+      - name: "OpenAI Blog"
+        url: "https://openai.com/news/rss.xml"
+        type: "rss"
+        referer: "https://openai.com/"
+      - name: "Anthropic Blog"
+        url: "https://www.anthropic.com/news"
+        type: "web"
+        referer: "https://www.anthropic.com/"
+      - name: "DeepMind Blog"
+        url: "https://deepmind.google/blog/rss.xml"
+        type: "rss"
+        referer: "https://deepmind.google/"
+      - name: "Google AI Blog"
+        url: "https://ai.googleblog.com/rss.xml"
+        type: "rss"
+        referer: "https://ai.googleblog.com/"
+      - name: "极客公园"
+        url: "https://www.geekpark.net/rss"
+        type: "rss"
+        referer: "https://www.geekpark.net/"
+      - name: "虎嗅"
+        url: "https://www.huxiu.com/rss/0.xml"
+        type: "rss"
+        referer: "https://www.huxiu.com/"
+
+# 内容过滤配置
+content_filtering:
+  keywords:
+    - "artificial intelligence"
+    - "machine learning"
+    - "deep learning"
+    - "neural network"
+    - "LLM"
+    - "GPT"
+    - "Claude"
+    - "transformer"
+    - "AI model"
+    - "robotics"
+    - "computer vision"
+    - "NLP"
+    - "AGI"
+    - "大模型"
+    - "人工智能"
+    - "机器学习"
+  min_content_length: 100
+  max_content_length: 10000
+
+# 去重配置
+deduplication:
+  similarity_threshold: 0.88
+  embedding_model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+# 报告配置
+report:
+  template_style: "daily"
+  include_sources: true
+  include_timestamps: true
+  output_format: "markdown"
+  language: "zh"
+
+# 调度配置
+scheduler:
+  timezone: "Asia/Shanghai"
+  default_schedule: "0 8 * * *"  # 每天早上8点
+  enabled: true
