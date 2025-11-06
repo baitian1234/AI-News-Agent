@@ -270,7 +270,7 @@ ai-news-agent/
 
 ## ⭐ Star History
 
-如果这个项目对你有帮助，请给我们一个 Star！
+如果这个项目对你有帮助，请给我们一个 Star⭐！
 
 [![Star History Chart](https://api.star-history.com/svg?repos=yourusername/ai-news-agent&type=Date)](https://star-history.com/#yourusername/ai-news-agent&Date)
 
